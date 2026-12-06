@@ -28,6 +28,9 @@ across future Bespoke apps.
 - `sidebar-sections.js` (`window.SidebarSections`)\
   - `SIDEBAR_SECTIONS` is the source of truth for configurable section keys per
     mode (vector, matrix, tensor).
+  - `floatReset(root, mode)` / `restoreReset(mode)` move a still-shown Reset
+    button onto the canvas when `ui.sidebar` is off (and back); `ModeManager`
+    calls them around mode build/teardown.
   - `resolveSections(mode, sections, legacyOperationGroups)` returns a frozen
     `{ key: boolean }` map with every key. Accepts `{ "shown": bool }` or a
     bare boolean; missing keys are shown; unknown keys and malformed values

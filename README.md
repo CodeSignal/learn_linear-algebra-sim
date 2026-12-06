@@ -53,6 +53,7 @@ Every switch defaults to **on** and every starting value to the app's usual defa
 | `resultsPanel` | The results panel (operations still draw on the canvas) |
 | `zoom` | Wheel / pinch zoom and the + / − buttons (also the scroll zoom in Tensor mode) |
 | `pan` | Dragging the view. With `zoom` and `pan` both off, the view is fixed and its controls disappear |
+| `sidebar` | The whole left panel, so the grid fills the width. The Reset button (unless `sections.reset` hides it) moves to the bottom-left of the grid. Use it when the panel would hold nothing else, e.g. a draw-only practice |
 
 #### Sidebar sections: `<mode>Mode.sections`
 

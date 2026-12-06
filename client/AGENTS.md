@@ -87,6 +87,10 @@ before editing any asset under `client/`, then consult the sub-AGENTS inside
   (resolved in `linear-algebra.js`); per-mode switches and starting values are
   read in each mode's `readOptions()` with `window.ConfigOptions`. New features
   get a switch and a README entry in the same change.
+- `ui.sidebar: false` adds `body.sidebar-off`, which hides `.sidebar`.
+  `ModeManager` then calls `SidebarSections.floatReset` after a mode is built
+  (the mode binds `#*-reset` by id first), moving the Reset button into
+  `.canvas-reset`; `restoreReset` puts it back before the mode is rebuilt.
 - Log every user-triggered operation (`VectorOperations`, `MatrixMode`
   transforms, config changes) via `logAction`.
 - LocalStorage, fetch, and WebSocket code must be wrapped in try/catch with

@@ -145,6 +145,9 @@ function applyUiFlags(ui) {
     helpButton.hidden = true;
   }
 
+  // Left panel off: the layout hides it and the active mode's Reset moves onto the canvas
+  document.body.classList.toggle('sidebar-off', ui.sidebar === false);
+
   // Results overlays are shown by ModeManager per mode; this class keeps them hidden
   document.body.classList.toggle('results-panel-off', ui.resultsPanel === false);
 }

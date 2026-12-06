@@ -223,6 +223,10 @@ class ResultsPanel {
     const viewControls = this.canvasContainer.querySelector('#view-controls');
     if (corner === 'top-right' && viewControls && !viewControls.hidden) return Infinity;
 
+    // So does a Reset button floating on the canvas (config.json ui.sidebar: false) for bottom-left
+    const floatedReset = this.canvasContainer.querySelector('.canvas-reset > [data-reset-mode]');
+    if (corner === 'bottom-left' && floatedReset && getComputedStyle(floatedReset).display !== 'none') return Infinity;
+
     const containerRect = this.canvasContainer.getBoundingClientRect();
     const panelWidth = this.isCollapsed ? 100 : 300;
     const panelHeight = this.isCollapsed ? 80 : 400;

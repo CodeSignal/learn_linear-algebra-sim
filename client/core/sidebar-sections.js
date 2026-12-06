@@ -140,7 +140,53 @@ function isSectionShown(sections, key) {
   return !sections || sections[key] !== false;
 }
 
+// Reset buttons currently floating on the canvas: mode -> { button, placeholder }
+const floatingResets = new Map();
+
+/**
+ * With config.json `ui.sidebar: false` the left panel is hidden, so a Reset
+ * button that is still shown moves onto the canvas. The button keeps its id
+ * and listeners. Call after the mode is built (it binds the button by id).
+ * @param {Element} root - The mode's `.mode-content` element
+ * @param {string} mode - 'vector', 'matrix' or 'tensor'
+ */
+function floatReset(root, mode) {
+  restoreReset(mode);
+  if (!root || !document.body.classList.contains('sidebar-off')) return;
+  const button = root.querySelector('[data-section="reset"]');
+  const container = document.querySelector('.canvas-container');
+  if (!button || !container) return;
+
+  let tray = container.querySelector('.canvas-reset');
+  if (!tray) {
+    tray = document.createElement('div');
+    tray.className = 'canvas-reset';
+    container.appendChild(tray);
+  }
+  const placeholder = document.createComment('reset');
+  button.replaceWith(placeholder);
+  button.dataset.resetMode = mode;
+  tray.appendChild(button);
+  floatingResets.set(mode, { button, placeholder });
+}
+
+/**
+ * Put a floating Reset button back in its sidebar slot (before a mode is
+ * rebuilt, so the new instance finds it again)
+ * @param {string} mode - 'vector', 'matrix' or 'tensor'
+ */
+function restoreReset(mode) {
+  const entry = floatingResets.get(mode);
+  if (!entry) return;
+  if (entry.placeholder.parentNode) entry.placeholder.replaceWith(entry.button);
+  else entry.button.remove();
+  delete entry.button.dataset.resetMode;
+  floatingResets.delete(mode);
+}
+
 window.SidebarSections = {
+  floatReset,
+  restoreReset,
   SIDEBAR_SECTIONS,
   resolveSections,
   applySections,

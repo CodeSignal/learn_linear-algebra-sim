@@ -280,10 +280,10 @@
   /**
    * App-wide switches (config.json "ui"); every one defaults to on
    * @param {Object} config - Loaded config
-   * @returns {{helpButton: boolean, resultsPanel: boolean, zoom: boolean, pan: boolean}}
+   * @returns {{helpButton: boolean, resultsPanel: boolean, zoom: boolean, pan: boolean, sidebar: boolean}}
    */
   function readUiFlags(config) {
-    return readFlags(config && config.ui, ['helpButton', 'resultsPanel', 'zoom', 'pan'], 'ui');
+    return readFlags(config && config.ui, ['helpButton', 'resultsPanel', 'zoom', 'pan', 'sidebar'], 'ui');
   }
 
   // Export to global scope

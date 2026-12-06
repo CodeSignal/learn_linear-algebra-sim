@@ -290,6 +290,31 @@ body.bespoke {
   flex-direction: column;
 }
 
+/* config.json "ui": { "sidebar": false }: no left panel; Reset floats on the canvas */
+.sidebar-off .sidebar {
+  display: none;
+}
+
+.canvas-reset {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 50;
+}
+
+.canvas-reset > [data-reset-mode] {
+  display: none;
+  background: var(--la-card-bg);
+  border: 1px solid var(--la-border);
+  box-shadow: var(--la-shadow-float);
+}
+
+body[data-active-mode="vector"] .canvas-reset > [data-reset-mode="vector"],
+body[data-active-mode="matrix"] .canvas-reset > [data-reset-mode="matrix"],
+body[data-active-mode="tensor"] .canvas-reset > [data-reset-mode="tensor"] {
+  display: inline-flex;
+}
+
 /* config.json "ui": { "resultsPanel": false } */
 .results-panel-off .results-overlay {
   display: none !important;

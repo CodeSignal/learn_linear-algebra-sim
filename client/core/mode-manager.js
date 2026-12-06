@@ -196,6 +196,12 @@
       // its emptied state over the saved one on the next switch
       this.currentModeInstance = null;
 
+      // A Reset button floating on the canvas (ui.sidebar: false) goes back
+      // to its slot so the rebuilt mode binds it
+      if (window.SidebarSections && this.currentMode) {
+        window.SidebarSections.restoreReset(this.currentMode);
+      }
+
       // Update UI visibility
       this.updateUIVisibility(modeName);
 
@@ -210,6 +216,12 @@
 
         this.currentModeInstance = modeInstance;
         this.currentMode = modeName;
+        document.body.dataset.activeMode = modeName;
+
+        if (window.SidebarSections) {
+          const contents = { vector: this.vectorContent, matrix: this.matrixContent, tensor: this.tensorContent };
+          window.SidebarSections.floatReset(contents[modeName], modeName);
+        }
 
         // Update shared services
         if (window.StatusService) {

@@ -209,6 +209,7 @@ class VectorMode {
       operations: read.readFlags(config.operations, Object.keys(VECTOR_OPERATION_BUTTONS), path('operations')),
       reflectionAxes,
       polarResults: read.readFlag(config.results?.polar, true, `${path('results')}.polar`),
+      showLength: read.readFlag(config.showLength, true, path('showLength')),
       scalar: read.readNumber(config.scalar, 2, path('scalar')),
       coefficients
     });

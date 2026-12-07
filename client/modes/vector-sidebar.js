@@ -47,6 +47,7 @@ const DEFAULT_SIDEBAR_OPTIONS = {
   coordinateMode: 'cartesian',
   interactions: { draw: true, dragTips: true, typeCoordinates: true, add: true, remove: true },
   reflectionAxes: ['x-axis', 'y-axis', 'diagonal'],
+  showLength: true,
   coefficients: [1, 1]
 };
 class VectorSidebar {
@@ -451,8 +452,8 @@ class VectorSidebar {
       force = true;
     }
 
-    // Polar mode already shows the magnitude as r
-    row.magnitude.hidden = coordinateMode === 'polar';
+    // Polar mode already shows the magnitude as r; config.json showLength can hide it
+    row.magnitude.hidden = coordinateMode === 'polar' || !this.options.showLength;
     row.magnitude.textContent = `|v| ${vector.magnitude().toFixed(2)}`;
 
     if (!force && row.element.contains(document.activeElement)) return;

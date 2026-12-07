@@ -39,7 +39,7 @@ Files: `vector-mode.js`, `vector-canvas.js`, `vector-sidebar.js`,
    - `readOptions()` runs first in the constructor. It reads vectorMode's
      switches and starting values through `window.ConfigOptions` into the
      frozen `this.options` (`coordinateMode`, `presets`, `interactions`,
-     `operations`, `reflectionAxes`, `polarResults`, `scalar`,
+     `operations`, `reflectionAxes`, `polarResults`, `showLength`, `scalar`,
      `coefficients`), and aliases `this.interactions` to
      `options.interactions`. Bad values warn and keep the default:
      `reflectionAxes` as a non-list, or a list with no known axis, keeps all
